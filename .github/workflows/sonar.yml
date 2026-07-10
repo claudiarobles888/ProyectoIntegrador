@@ -10,15 +10,15 @@ on:
 jobs:
   build:
     name: Build and analyze
-    runs-on: ubuntu-latest # Cambiado a ubuntu para mayor velocidad en el escaneo
+    runs-on: ubuntu-latest  # AI-generated: updated runner for the Sonar job
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # Desactiva shallow clones para un análisis preciso
+          fetch-depth: 0
 
       - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v5.0.0 # Versión actualizada que corrige el error de cache
+        uses: SonarSource/sonarqube-scan-action@v5  # AI-generated
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
