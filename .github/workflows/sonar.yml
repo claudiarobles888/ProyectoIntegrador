@@ -1,0 +1,21 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main  # Cambiado de master a main
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  build:
+    name: Build and analyze
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Desactiva los shallow clones para mejorar el análisis
+      - uses: SonarSource/sonarqube-scan-action@v4.0.0 # O la versión que te sugiera la interfaz
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
