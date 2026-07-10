@@ -3,19 +3,22 @@ name: Build
 on:
   push:
     branches:
-      - main  # Cambiado de master a main
+      - main
   pull_request:
     types: [opened, synchronize, reopened]
 
 jobs:
   build:
     name: Build and analyze
-    runs-on: windows-latest
+    runs-on: ubuntu-latest # Cambiado a ubuntu para mayor velocidad en el escaneo
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # Desactiva los shallow clones para mejorar el análisis
-      - uses: SonarSource/sonarqube-scan-action@v4.0.0 # O la versión que te sugiera la interfaz
+          fetch-depth: 0  # Desactiva shallow clones para un análisis preciso
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v5.0.0 # Versión actualizada que corrige el error de cache
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
